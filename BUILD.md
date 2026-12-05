@@ -84,7 +84,11 @@ For tested 4K HEVC Main10 playback:
 - Sync playback to display: OFF
 - Allow using DRM PRIME Decoder: ON
 
-Observed performance: approximately 33–34 FPS.
+Observed performance: approximately 29–30 FPS.
+
+A Dolby Vision film was also tested and played at approximately 30 FPS.
+This result applies to the tested video file and does not guarantee
+support for every Dolby Vision profile.
 
 Results depend on video material and system configuration.
 
