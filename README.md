@@ -4,7 +4,7 @@
 
 *Project goal*
 
-This project documents how to build and run Kodi 22 on Raspberry Pi 5 with hardware-accelerated HEVC decoding under Debian GNU/Linux 13.
+This project documents how to build, install and run Kodi 22 on Raspberry Pi 5 with hardware-accelerated HEVC decoding under Debian GNU/Linux 13.
 
 **Tested hardware and software:**
 - Raspberry Pi 5 (8 GB RAM)
@@ -16,53 +16,70 @@ This project documents how to build and run Kodi 22 on Raspberry Pi 5 with hardw
 - KDE Plasma Desktop
 - Wayland
 - OpenGL ES
-- Hardware decoding
 
-***The custom FFmpeg build enables***:
+***The custom FFmpeg build enables:***
 - V4L2 Request
 - HEVC V4L2 Request hardware acceleration
 - DRM PRIME support
 
-***The Kodi playback information reports***:
-- ff-hevc-drm_prime (HW)
+***The Kodi playback information reports:***
+- `ff-hevc-drm_prime (HW)`
 
 ***The Raspberry Pi 5 HEVC decoder device used during testing is:***
 
- - /dev/video19
+- `/dev/video19`
 
-**Screenshots**
+## Screenshots
 
 **The following screenshots document the working Kodi 22 installation and HEVC hardware decoding on Raspberry Pi 5.**
 
-1. Media information – 4K HEVC
+**1. Media information – 4K HEVC**
 
-2. Hardware decoding – DRM PRIME
+![Media information – 4K HEVC](docs/screenshots/01-media-information.png)
 
-*The Kodi player information confirms:*
+**2. Hardware decoding – DRM PRIME**
 
-3. ff-hevc-drm_prime (HW)
+![Hardware decoding – DRM PRIME](docs/screenshots/02-hardware-decoding.png)
 
-*System information*
+**3. System information**
 
-4. Kodi DRM PRIME settings
+![System information](docs/screenshots/03-system-information.png)
 
-**Build directories**
+**4. Kodi DRM PRIME settings**
 
-***The original build used these locations***:
-- FFmpeg source: ~/src/ffmpeg-rpi-v4l2request
-- Kodi source: ~/src/kodi22
-- Kodi build: ~/src/kodi22-wayland-gles-build
+![Kodi DRM PRIME settings](docs/screenshots/04-kodi-settings.png)
 
-**Installation**
+*The Kodi player information confirms hardware decoding with `ff-hevc-drm_prime (HW)`. *
 
-*See ****BUILD.md**** for build and installation instructions.*
+## Build directories
 
-***Status***
+***The original build used these locations:***
+- FFmpeg source: `~/src/ffmpeg-rpi-v4l2request`
+- Kodi source: `~/kodi22`
+- Kodi build: `~/src/kodi22-wayland-gles-build`
 
-- Kodi 22 starts successfully. 
+## Installation
+
+See [docs/INSTALL.md](docs/INSTALL.md) for installation using the prebuilt Debian packages.
+
+See [BUILD.md](BUILD.md) for build and installation instructions when building from source.
+
+## Status
+
+- Kodi 22 starts successfully.
 - Waipu.tv playback was tested.
 - HEVC hardware decoding was verified on the Raspberry Pi 5.
+- Tested 4K HEVC playback achieved approximately 29–30 FPS.
+- A Dolby Vision film was also tested and played at approximately 30 FPS.
 
-**Disclaimer**
+*The Dolby Vision result applies only to the tested video file and does not guarantee support for every Dolby Vision profile.*
+
+*Results depend on video material and system configuration.*
+
+## Licenses
+
+See [licenses/README.md](licenses/README.md) for Kodi, FFmpeg and third-party license information.
+
+## Disclaimer
 
 *This project is provided for educational and documentation purposes. Kodi, FFmpeg and third-party add-ons remain the property of their respective authors and are subject to their own licenses.*
