@@ -84,6 +84,15 @@ PACKAGES=(
     libpcre2-dev
     uuid-dev
     zlib1g-dev
+    libexiv2-dev
+    libfmt-dev
+    libgif-dev
+    libjpeg-dev
+    libpng-dev
+    libspdlog-dev
+    libtag1-dev
+    libtinyxml2-dev
+    libxml2-dev
 )
 
 echo "Installiere Build-Abhängigkeiten..."
