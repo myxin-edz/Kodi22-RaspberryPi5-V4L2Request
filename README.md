@@ -1,85 +1,234 @@
-## Kodi 22 on Raspberry Pi 5 – V4L2 Request
+# Kodi 22 on Raspberry Pi 5 - V4L2 Request
 
-*A custom Kodi 22 build for Raspberry Pi 5 with HEVC hardware decoding using FFmpeg V4L2 Request.*
+![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%205-red)
+![Architecture](https://img.shields.io/badge/Architecture-ARM64-blue)
+![Debian](https://img.shields.io/badge/Debian-13%20Trixie-A80030)
+![Kodi](https://img.shields.io/badge/Kodi-22.0%20RC2-17B2E7)
+![Compiler](https://img.shields.io/badge/GCC-14.2-green)
+![Windowing](https://img.shields.io/badge/Windowing-Wayland-blue)
 
-*Project goal*
+A custom Kodi 22 Piers build for Raspberry Pi 5,
+using FFmpeg with V4L2 Request support.
 
-This project documents how to build, install and run Kodi 22 on Raspberry Pi 5 with hardware-accelerated HEVC decoding under Debian GNU/Linux 13.
+## Release v1.3.0 - Wayland GLES GCC14
 
-**Tested hardware and software:**
-- Raspberry Pi 5 (8 GB RAM)
-- Raspberry Pi OS Desktop (based on Debian 13 Trixie)
-- ARM64 / AArch64
-- Linux kernel 6.18.65+rpt-rpi-2712
-- Kodi 22 (Piers)
-- Custom FFmpeg with V4L2 Request support
-- KDE Plasma Desktop
-- Wayland
-- OpenGL ES
+The v1.3.0 project release provides a custom ARM64 build
+of Kodi 22.0-RC2 for Debian 13.
 
-***The custom FFmpeg build enables:***
-- V4L2 Request
-- HEVC V4L2 Request hardware acceleration
-- DRM PRIME support
+### Highlights
 
-***The Kodi playback information reports:***
-- `ff-hevc-drm_prime (HW)`
+- Raspberry Pi 5 ARM64 support
+- Wayland windowing
+- OpenGL ES rendering
+- KDE Plasma desktop integration
+- GCC 14 cross-compilation
+- Custom statically linked FFmpeg
+- V4L2 Request support
+- Separate Debian packages for binary add-ons
+- Binary add-on loading bugfix
+- Source archives and build configuration
+- Tested FFmpeg relinking support
 
-***The Raspberry Pi 5 HEVC decoder device used during testing is:***
+### Included add-ons
 
-- `/dev/video19`
+| Add-on | Version |
+| --- | --- |
+| pvr.waipu | 22.10.5 |
+| inputstream.adaptive | 22.3.24 |
+| inputstream.ffmpegdirect | 22.2.12 |
 
-## Screenshots
+### Binary add-on bugfix
 
-**The following screenshots document the working Kodi 22 installation and HEVC hardware decoding on Raspberry Pi 5.**
+An empty alternative binary add-on path could incorrectly
+be accepted during binary add-on loading.
 
-**1. Media information – 4K HEVC**
+This could result in a permanent failure when loading
+inputstream.adaptive during repeated Waipu.tv playback.
 
-![Media information – 4K HEVC](docs/screenshots/01-media-information.png)
+The custom Kodi build prevents empty alternative binary
+paths from being accepted.
 
-**2. Hardware decoding – DRM PRIME**
+The fix was successfully tested with repeated recording
+playback and live TV playback.
 
-![Hardware decoding – DRM PRIME](docs/screenshots/02-hardware-decoding.png)
+## Downloads
 
-**3. System information**
+[GitHub Releases](https://github.com/myxin-edz/Kodi22-RaspberryPi5-V4L2Request/releases)
 
-![System information](docs/screenshots/03-system-information.png)
+Release v1.3.0 includes:
 
-**4. Kodi DRM PRIME settings**
+### Runtime packages
 
-![Kodi DRM PRIME settings](docs/screenshots/04-kodi-settings.png)
+- kodi22-wayland
+- kodi22-wayland-bin
+- kodi22-wayland-pvr-waipu
+- kodi22-wayland-inputstream-adaptive
+- kodi22-wayland-inputstream-ffmpegdirect
 
-*The Kodi player information confirms hardware decoding with `ff-hevc-drm_prime (HW)`. *
+### Optional development packages
 
-## Build directories
+- kodi22-wayland-addon-dev
+- kodi22-wayland-tools-texturepacker
 
-***The original build used these locations:***
-- FFmpeg source: `~/src/ffmpeg-rpi-v4l2request`
-- Kodi source: `~/kodi22`
-- Kodi build: `~/src/kodi22-wayland-gles-build`
+### Source and relinking archives
+
+- kodi22-v1.3.0-sources.tar.gz
+- kodi22-v1.3.0-relinking-arm64.tar.gz
+- SHA256SUMS
 
 ## Installation
 
-See [docs/INSTALL.md](docs/INSTALL.md) for installation using the prebuilt Debian packages.
+See [Installation guide for v1.3.0](docs/INSTALL-v1.3.0.md).
 
-See [BUILD.md](BUILD.md) for build and installation instructions when building from source.
+The new packages use the following installation prefix:
 
-## Status
+    /opt/kodi22-wayland-gles-gcc14
 
-- Kodi 22 starts successfully.
-- Waipu.tv playback was tested.
-- HEVC hardware decoding was verified on the Raspberry Pi 5.
-- Tested 4K HEVC playback achieved approximately 29–30 FPS.
-- A Dolby Vision film was also tested and played at approximately 30 FPS.
+A separate Kodi profile is recommended.
 
-*The Dolby Vision result applies only to the tested video file and does not guarantee support for every Dolby Vision profile.*
+The custom FFmpeg libraries are statically linked into
+the Kodi executable. The separately distributed custom
+FFmpeg packages are not required as direct runtime
+dependencies of this build.
 
-*Results depend on video material and system configuration.*
+System libpostproc remains dynamically linked.
+
+## Validation
+
+The v1.3.0 packages were tested on Raspberry Pi 5.
+
+Successfully tested:
+
+- Kodi startup
+- Wayland and OpenGL ES rendering
+- Binary add-on loading
+- Waipu.tv live TV playback
+- Channel switching
+- Repeated recording playback
+- Live TV after recording playback
+- Clean Kodi shutdown
+- Debian package dependency checks
+
+No permanent binary add-on loading failures were found
+in the final validation log.
+
+See [Release validation](docs/RELEASE-VALIDATION-v1.3.0.txt).
+
+## Source code and build information
+
+Kodi source repository:
+
+https://github.com/myxin-edz/xbmc/tree/myxin-piers-gcc14
+
+Exact Kodi commit:
+
+    ec650fcc9f5d32976ffcc515ed328b23b1023a3b
+
+FFmpeg repository:
+
+https://code.ffmpeg.org/Kwiboo/FFmpeg.git
+
+Exact FFmpeg commit:
+
+    a1c11a5bb298edd26ab1599f04186ab7414ea45f
+
+Additional documentation:
+
+- [Build instructions](BUILD.md)
+- [Source manifest](docs/SOURCE-MANIFEST.md)
+- [Relinking guide](docs/RELINKING.md)
+
+## FFmpeg relinking
+
+The separate relinking archive contains 225 unique
+explicit linker input files, the original linker command,
+an automated relinking script and validation reports.
+
+Both byte-identical relinking and relinking with a
+modified static FFmpeg library were successfully tested.
+
+A compatible ARM64 sysroot and GCC 14 cross-toolchain
+are required.
+
+## Earlier hardware decoding tests
+
+The following results document the earlier project build,
+not a new hardware decoding validation of release v1.3.0.
+
+Tested hardware and software:
+
+- Raspberry Pi 5 (8 GB RAM)
+- Raspberry Pi OS Desktop based on Debian 13
+- ARM64 / AArch64
+- Linux kernel 6.18.65+rpt-rpi-2712
+- KDE Plasma
+- Wayland
+- OpenGL ES
+
+The earlier Kodi playback information reported:
+
+    ff-hevc-drm_prime (HW)
+
+The HEVC decoder device observed during testing was:
+
+    /dev/video19
+
+Tested 4K HEVC playback achieved approximately 29-30 FPS.
+
+A Dolby Vision film was also tested at approximately
+30 FPS. This result applies only to the tested file.
+
+### Screenshots from the earlier build
+
+#### Media information - 4K HEVC
+
+![Media information](docs/screenshots/01-media-information.png)
+
+#### Hardware decoding - DRM PRIME
+
+![Hardware decoding](docs/screenshots/02-hardware-decoding.png)
+
+#### System information
+
+![System information](docs/screenshots/03-system-information.png)
+
+#### Kodi DRM PRIME settings
+
+![Kodi settings](docs/screenshots/04-kodi-settings.png)
+
+## Previous releases
+
+Previous release assets and the original native build
+instructions remain available for reference.
+
+See [Original installation guide](docs/INSTALL.md).
+
+## Limitations
+
+Kodi 22.0-RC2 is an upstream release candidate.
+
+Hardware video decoding was verified in earlier project
+testing but has not been conclusively revalidated for
+the final v1.3.0 Wayland build.
+
+A completely independent full rebuild has not been
+validated.
+
+Results depend on video material, drivers and system
+configuration.
 
 ## Licenses
 
-See [licenses/README.md](licenses/README.md) for Kodi, FFmpeg and third-party license information.
+See [License information](licenses/README.md).
 
-## Disclaimer
+Additional source code, license notices and build
+information accompany the release archives.
 
-*This project is provided for educational and documentation purposes. Kodi, FFmpeg and third-party add-ons remain the property of their respective authors and are subject to their own licenses.*
+Kodi, FFmpeg and third-party add-ons are subject to
+their respective licenses.
+
+This project is provided without warranty.
+
+## Maintainer
+
+MyXiN / myxin-edz

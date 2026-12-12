@@ -1,0 +1,66 @@
+Kodi 22 Raspberry Pi 5 - Release v1.3.0
+Release validation
+2026-12-12T08:16:00+01:00
+
+========== System ==========
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+aarch64
+
+========== Installed packages ==========
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name                                    Version                                              Architecture Description
++++-=======================================-====================================================-============-=========================================================
+ii  kodi22-wayland                          2:22.0~git20261210.1928-ec650fcc9f-0unknown+release1 all          Kodi Media Center (arch-independent data package)
+ii  kodi22-wayland-addon-dev                2:22.0~git20261210.1928-ec650fcc9f-0unknown+release1 all          Kodi Media Center (general add-on dev package)
+ii  kodi22-wayland-bin                      2:22.0~git20261210.1928-ec650fcc9f-0unknown+release1 arm64        Kodi Media Center (binary data package)
+ii  kodi22-wayland-inputstream-adaptive     22.3.24-1+debug4+bugfix1+final1+release1             arm64        Adaptive streaming inputstream addon for Kodi 22 Wayland
+ii  kodi22-wayland-inputstream-ffmpegdirect 22.2.12-1+debug4+bugfix1+final1+release1             arm64        FFmpeg Direct inputstream addon for Kodi 22 Wayland
+ii  kodi22-wayland-pvr-waipu                22.10.5-1+debug4+bugfix1+final1+release1             arm64        Waipu.tv PVR client for Kodi 22 Wayland
+ii  kodi22-wayland-tools-texturepacker      2:22.0~git20261210.1928-ec650fcc9f-0unknown+release1 arm64        Kodi Media Center (skin development - TexturePacker tool)
+
+========== DPKG Audit ==========
+
+========== APT Check ==========
+Reading package lists...
+Building dependency tree...
+Reading state information...
+
+========== Build ID ==========
+    Build ID: e893221314ecd5c4a2cd326b1380d3984da23b59
+
+========== Kodi version ==========
+2026-12-12 08:14:08.206 T:146740    info <general>: Starting Kodi (22.0-RC2 (21.90.902) Git:20261210-ec650fcc9f). Platform: Linux ARM 64-bit
+
+========== Permanent failure ==========
+0
+
+========== MYXIN DEBUG ==========
+0
+
+========== Selected error messages ==========
+[OK] No matching error messages.
+
+========== Functional tests ==========
+[PASS] Kodi startup
+[PASS] Correct Kodi version and commit
+[PASS] PVR Waipu
+[PASS] InputStream Adaptive
+[PASS] InputStream FFmpeg Direct loading
+[PASS] Live TV audio and video
+[PASS] Channel switching
+[PASS] Ten different recordings
+[PASS] Repeated recording playback
+[PASS] Live TV after recording playback
+[PASS] Clean shutdown
+[PASS] Log inspection
