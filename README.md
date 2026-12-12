@@ -231,4 +231,4 @@ This project is provided without warranty.
 
 ## Maintainer
 
-MyXiN / myxin-edz
+myxin-edz
